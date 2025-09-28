@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🌸✨QUESTIONS✨🌸</title>
+  <style>
+    :root{
+      --bg1:#f5f0f8; --bg2:#e8dff5; --bg3:#f1e5f8;
+      --card: rgba(255,255,255,0.95);
+      --text:#4b0082; --muted:rgba(0,0,0,0.6);
+      font-family:'Comic Neue', cursive, 'Poppins', sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));background-size:400% 400%;
+      animation:shift 15s ease infinite;padding:20px;color:var(--text)}
+    @keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    .container{width:100%;max-width:900px;background:var(--card);backdrop-filter:blur(3px);
+      border-radius:20px;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,0.2)}
+    h1{text-align:center;font-size:2.2rem;margin:0 0 20px;color:var(--text);letter-spacing:1px;}
+    .questions{display:flex;flex-direction:column;gap:12px}
+    .q{background:#fff;border-radius:14px;padding:14px;transition:.3s ease;position:relative;box-shadow:0 3px 10px rgba(0,0,0,0.1)}
+    .q:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,0.15)}
+    .q h3{margin:0 0 8px;font-size:1rem;font-weight:600;color:var(--text)}
+    .input,select,textarea{width:100%;padding:10px;border:none;border-radius:10px;
+      background:rgba(245,245,255,0.95);color:#000;font-size:0.95rem;outline:none;transition:.2s}
+    .input:focus,select:focus,textarea:focus{background:rgba(250,250,255,0.98);transform:translateY(-1px);}
+    select option{color:#000;}
+    textarea{min-height:60px}
+    button{margin-top:14px;width:100%;padding:14px;border:none;border-radius:14px;font-weight:700;font-size:1rem;
+      background:linear-gradient(90deg,#c8a2c8,#dda0dd);color:#fff;cursor:pointer;transition:.25s, box-shadow .25s}
+    button:hover{transform:scale(1.05);box-shadow:0 6px 20px rgba(0,0,0,0.2)}
+    .progress{height:12px;background:rgba(0,0,0,0.05);border-radius:999px;margin-top:14px;overflow:hidden}
+    .progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#c8a2c8,#dda0dd);transition:width .4s}
+    .footer{text-align:center;font-size:0.85rem;color:var(--muted);margin-top:10px}
+    @media(max-width:600px){h1{font-size:1.8rem}.q h3{font-size:0.95rem}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌸✨QUESTIONS FOR AANYA✨🌸</h1>
+    <div class="questions" id="questionsArea"></div>
+    <button id="submitBtn">Submit & Celebrate 🎉💖</button>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="footer">Viaan will eat you!</div>
+  </div>
+
+  <script>
+    const QUESTIONS=[
+      {q:"What's the song you can't stop replaying? 🎧", type:"text"},
+      {q:"Dream weekend: Netflix & snacks or adventure mode? 🌈", type:"select", options:['Netflix & snacks','Adventure mode','Both','Neither']},
+      {q:"One tiny thing that instantly makes you smile ✨", type:"text"},
+      {q:"Your favorite snack you'd bribe me with 🍫", type:"text"},
+      {q:"Weirdest hidden talent you have 😜", type:"text"},
+      {q:"If you had a superpower, what would it be? 🦄", type:"select", options:['Flying','Invisibility','Teleportation','Time Travel','Other']},
+      {q:"Most embarrassing karaoke song choice 🎤", type:"text"},
+      {q:"If I gave you ₹100, what would you buy? 💖", type:"text"},
+      {q:"Pick a chill vibe: coffee walk, mini road trip, or arcade 🎮", type:"select", options:['Coffee walk','Mini road trip','Arcade','Other']},
+      {q:"Rate my rizz 1-10 😏", type:"range", min:0, max:10},
+      {q:"Which emoji sums up your day today? 🤔", type:"select", options:['😀','😅','😴','😏','🤩','Other']},
+      {q:"One-line roast or compliment — your pick 😂❤️", type:"textarea"},
+      {q:"If school gave you a free period forever, how’d you spend it? 📚", type:"text"},
+      {q:"Funniest thing you’ve seen a teacher do? 😹", type:"text"},
+      {q:"Dream holiday destination? ✈️", type:"text"},
+      {q:"If life was a meme, which meme are you? 🤯", type:"text"}
+    ];
+
+    const area=document.getElementById('questionsArea');
+    const bar=document.getElementById('bar');
+
+    QUESTIONS.forEach((item,i)=>{
+      const wrap=document.createElement('div');wrap.className='q';
+      const h=document.createElement('h3');h.textContent=(i+1)+'. '+item.q;wrap.appendChild(h);
+      let input;
+      if(item.type==='text' || item.type==='textarea'){
+        input=item.type==='textarea'?document.createElement('textarea'):document.createElement('input');
+        if(item.type==='text') input.type='text';
+        input.placeholder='Type here...';
+      } else if(item.type==='range'){
+        input=document.createElement('input');input.type='range';input.min=item.min;input.max=item.max;input.value=Math.floor((item.min+item.max)/2);
+      } else if(item.type==='select'){
+        input=document.createElement('select');
+        const defaultOpt=document.createElement('option');defaultOpt.text='Choose...';defaultOpt.value='';input.appendChild(defaultOpt);
+        item.options.forEach(opt=>{const o=document.createElement('option');o.textContent=opt;o.style.color='#000';input.appendChild(o)});
+      }
+      input.className='input';
+      input.addEventListener('input',updateProgress);
+      input.addEventListener('change',updateProgress);
+      wrap.appendChild(input);
+      area.appendChild(wrap);
+    });
+
+    function updateProgress(){
+      const inputs=[...document.querySelectorAll('.q .input, .q textarea, .q select')];
+      const total=inputs.length;
+      const answered=inputs.filter(i=>i.value.trim()!=='' && i.value!==null).length;
+      bar.style.width=Math.round((answered/total)*100)+'%';
+    }
+
+    function submitForm(){
+      updateProgress();
+      runConfetti();
+      alert('🌸✨ Max Rizz & Cuteness Unlocked! ✨🌸');
+    }
+
+    document.getElementById('submitBtn').addEventListener('click',submitForm);
+
+    function runConfetti(){
+      for(let i=0;i<80;i++){
+        const div=document.createElement('div');
+        div.style.position='fixed';div.style.top='-10px';div.style.left=Math.random()*100+'%';
+        div.style.width='10px';div.style.height='10px';
+        div.style.background=`hsl(${Math.random()*360},90%,70%)`;
+        div.style.borderRadius='50%';div.style.pointerEvents='none';
+        document.body.appendChild(div);
+        const duration=2500+Math.random()*2000;
+        div.animate([{transform:'translateY(0px)'},{transform:`translateY(${window.innerHeight+120}px) rotate(${Math.random()*720}deg)`}],{duration:duration,easing:'ease-out'});
+        setTimeout(()=>div.remove(),duration);
+      }
+    }
+  </script>
+</body>
+</html>
